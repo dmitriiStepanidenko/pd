@@ -218,6 +218,8 @@ failpoint-enable: install-tools
 	@$(FAILPOINT_ENABLE)
 
 failpoint-disable: install-tools
+	echo "$(FAILPOINT_DISABLE)"
+	echo "${FAILPOINT_DISABLE}"
 	# Restoring failpoints...
 	@$(FAILPOINT_DISABLE)
 
@@ -226,11 +228,9 @@ failpoint-disable: install-tools
 #### Test ####
 
 ut: pd-ut
-	@$(FAILPOINT_ENABLE)
 	# only run unit tests
 	./bin/pd-ut run --ignore tests --race --junitfile ./junitfile
 	@$(CLEAN_UT_BINARY)
-	@$(FAILPOINT_DISABLE)
 
 PACKAGE_DIRECTORIES := $(subst $(PD_PKG)/,,$(PACKAGES))
 TEST_PKGS := $(filter $(shell find . -iname "*_test.go" -exec dirname {} \; | \
